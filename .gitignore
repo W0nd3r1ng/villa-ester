@@ -6,6 +6,13 @@ yarn-error.log*
 
 # Environment variables
 .env
+.env.*
+backend/.env
+backend/.env.backup
+
+# Runtime user uploads
+backend/uploads/proof/*
+!backend/uploads/proof/.gitkeep
 .env.local
 .env.development.local
 .env.test.local

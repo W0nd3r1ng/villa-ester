@@ -1,0 +1,17 @@
+# Documentation
+
+- [Deployment](deployment/DEPLOYMENT.md)
+- [Deployment update guide](deployment/DEPLOYMENT_UPDATE_GUIDE.md)
+- [Network access setup](deployment/NETWORK_ACCESS_SETUP.md)
+- [Start the backend](deployment/start-backend.md)
+- [MongoDB setup](database/MONGODB_SETUP.md)
+- [MongoDB checklist](database/MONGODB_CHECKLIST.md)
+- [Booking data retention implementation](implementation/BOOKING_DATA_RETENTION_IMPLEMENTATION.md)
+- [Booking system update](implementation/BOOKING_SYSTEM_UPDATE.md)
+- [Date validation implementation](implementation/DATE_VALIDATION_IMPLEMENTATION.md)
+- [Day-tour auto checkout implementation](implementation/DAY_TOUR_AUTO_CHECKOUT_IMPLEMENTATION.md)
+- [Password change implementation](implementation/PASSWORD_CHANGE_IMPLEMENTATION.md)
+- [Password reset implementation](implementation/PASSWORD_RESET_IMPLEMENTATION.md)
+- [Pending bookings notification implementation](implementation/PENDING_BOOKINGS_NOTIFICATION_IMPLEMENTATION.md)
+- [Cottage availability troubleshooting](troubleshooting/COTTAGE_AVAILABILITY_TROUBLESHOOTING.md)
+- [Reject booking fix](troubleshooting/REJECT_BOOKING_FIX.md)
