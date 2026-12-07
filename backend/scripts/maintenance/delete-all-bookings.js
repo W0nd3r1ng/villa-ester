@@ -1,6 +1,6 @@
 // delete-all-bookings.js
 const mongoose = require('mongoose');
-const Booking = require('./backend/models/Booking');
+const Booking = require('../../models/Booking');
 const MONGODB_URI = 'mongodb+srv://villa_ester_admin:Bk5IaRBQjT7Kk2WR@cluster0.tuh5fdh.mongodb.net/villa_ester?retryWrites=true&w=majority&appName=Cluster0';
 
 (async () => {

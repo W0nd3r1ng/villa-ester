@@ -1,6 +1,6 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
-const Review = require('./models/Review');
+const Review = require('../../models/Review');
 
 // MongoDB connection string - using the same as in app.js
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://villa_ester_admin:Bk5IaRBQjT7Kk2WR@cluster0.tuh5fdh.mongodb.net/villa_ester?retryWrites=true&w=majority&appName=Cluster0';

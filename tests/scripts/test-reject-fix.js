@@ -11,7 +11,7 @@ async function testRejectBooking() {
     console.log('Connected to MongoDB');
 
     // Import the Booking model
-    const Booking = require('./backend/models/Booking');
+    const Booking = require('../../backend/models/Booking');
 
     // Find a pending booking to test with
     const pendingBooking = await Booking.findOne({ status: 'pending' });

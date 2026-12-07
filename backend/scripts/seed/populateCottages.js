@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const Cottage = require('../models/cottage');
+const Cottage = require('../../models/cottage');
 require('dotenv').config();
 
 // MongoDB connection string - use environment variable

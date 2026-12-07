@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '..', '..', '.env') });
 
 console.log('=== JWT SECRET CHECK ===');
 console.log('JWT_SECRET from .env:', process.env.JWT_SECRET ? 'Set' : 'Not set');

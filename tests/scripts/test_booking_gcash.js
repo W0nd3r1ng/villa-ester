@@ -1,4 +1,4 @@
-require('dotenv').config({ path: '../.env' });
+require('dotenv').config({ path: '../../.env' });
 
 const mongoose = require('mongoose');
 const axios = require('axios');
@@ -20,7 +20,7 @@ const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODdjYmFlYTk0
 async function testBookingGcash() {
   // 1. Connect to MongoDB
   await mongoose.connect(MONGODB_URI);
-  const Booking = require('../models/Booking');
+  const Booking = require('../../backend/models/Booking');
   // 2. Remove any previous test bookings
   await Booking.deleteMany({ contactPhone: TEST_PHONE });
   console.log('Removed previous test bookings.');

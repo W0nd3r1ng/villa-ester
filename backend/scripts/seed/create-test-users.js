@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
-const User = require('../models/user');
+const User = require('../../models/user');
 require('dotenv').config();
 
 // Connect to MongoDB
@@ -9,58 +9,75 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/villa_est
   useUnifiedTopology: true,
 });
 
-async function createUsers() {
+async function createTestUsers() {
   try {
-    console.log('Creating admin and clerk users...');
+    console.log('Creating test users...');
 
-    // Check if users already exist
+    // Test user 1: ray@email.com
+    const existingRay = await User.findOne({ email: 'ray@email.com' });
+    if (!existingRay) {
+      const rayPassword = await bcrypt.hash('ray123', 10);
+      const ray = new User({
+        name: 'Ray Test User',
+        email: 'ray@email.com',
+        password: rayPassword,
+        phone: '+639123456789',
+        role: 'customer',
+        isActive: true
+      });
+      await ray.save();
+      console.log('✅ Created user: ray@email.com / ray123');
+    } else {
+      console.log('ℹ️ User ray@email.com already exists');
+    }
+
+    // Test user 2: admin@villaester.com
     const existingAdmin = await User.findOne({ email: 'admin@villaester.com' });
-    const existingClerk = await User.findOne({ email: 'clerk@villaester.com' });
-
     if (!existingAdmin) {
-      // Create admin user
       const adminPassword = await bcrypt.hash('admin123', 10);
       const admin = new User({
         name: 'Admin User',
         email: 'admin@villaester.com',
         password: adminPassword,
-        role: 'admin',
         phone: '+639123456789',
+        role: 'admin',
         isActive: true
       });
       await admin.save();
-      console.log('✅ Admin user created: admin@villaester.com / admin123');
+      console.log('✅ Created admin: admin@villaester.com / admin123');
     } else {
       console.log('ℹ️ Admin user already exists');
     }
 
+    // Test user 3: clerk@villaester.com
+    const existingClerk = await User.findOne({ email: 'clerk@villaester.com' });
     if (!existingClerk) {
-      // Create clerk user
       const clerkPassword = await bcrypt.hash('clerk123', 10);
       const clerk = new User({
         name: 'Clerk User',
         email: 'clerk@villaester.com',
         password: clerkPassword,
-        role: 'clerk',
         phone: '+639987654321',
+        role: 'clerk',
         isActive: true
       });
       await clerk.save();
-      console.log('✅ Clerk user created: clerk@villaester.com / clerk123');
+      console.log('✅ Created clerk: clerk@villaester.com / clerk123');
     } else {
       console.log('ℹ️ Clerk user already exists');
     }
 
-    console.log('🎉 User creation completed!');
+    console.log('\n🎉 Test users created successfully!');
     console.log('\nLogin Credentials:');
+    console.log('Customer: ray@email.com / ray123');
     console.log('Admin: admin@villaester.com / admin123');
     console.log('Clerk: clerk@villaester.com / clerk123');
 
   } catch (error) {
-    console.error('Error creating users:', error);
+    console.error('Error creating test users:', error);
   } finally {
     mongoose.connection.close();
   }
 }
 
-createUsers(); 
+createTestUsers();

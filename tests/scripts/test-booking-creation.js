@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
-const Booking = require('./models/Booking');
-const Cottage = require('./models/cottage');
+const Booking = require('../../backend/models/Booking');
+const Cottage = require('../../backend/models/cottage');
 require('dotenv').config();
 
 async function testBookingCreation() {

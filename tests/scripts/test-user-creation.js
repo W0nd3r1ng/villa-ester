@@ -1,5 +1,5 @@
 const bcrypt = require('bcryptjs');
-const User = require('./backend/models/user');
+const User = require('../../backend/models/user');
 
 async function createTestUser() {
     try {

@@ -20,7 +20,7 @@ HOST=0.0.0.0
 # EMAIL_PASS=your-app-password
 `;
 
-const envPath = path.join(__dirname, 'backend', '.env');
+const envPath = path.join(__dirname, '..', '..', '.env');
 
 try {
     fs.writeFileSync(envPath, envContent);

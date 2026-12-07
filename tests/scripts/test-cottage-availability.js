@@ -1,5 +1,5 @@
 const axios = require('axios');
-const { getLocalIPAddress } = require('./get-network-info.js');
+const { getLocalIPAddress } = require('../../backend/scripts/setup/get-network-info.js');
 
 // Test configuration
 const BASE_URL = process.env.TEST_URL || 'http://localhost:3000';

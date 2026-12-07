@@ -10,9 +10,9 @@
     "test:watch": "jest --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "populate-cottages": "node scripts/populateCottages.js",
-    "populate-reviews": "node populate-reviews.js",
-    "test-availability": "node test-availability.js"
+    "populate-cottages": "node scripts/seed/populateCottages.js",
+    "populate-reviews": "node scripts/seed/populate-reviews.js",
+    "test-availability": "node ../tests/scripts/test-availability.js"
   },
   "keywords": [
     "booking",
