@@ -1,4 +1,4 @@
-require('dotenv').config({ path: '../../.env' });
+require('dotenv').config({ path: require('path').join(__dirname, '../../backend/.env') });
 
 const mongoose = require('mongoose');
 const axios = require('axios');

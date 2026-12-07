@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const Booking = require('../../models/Booking');
 const Cottage = require('../../models/cottage');
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '..', '..', '.env') });
 
 async function debugBookings() {
   try {

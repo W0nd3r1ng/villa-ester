@@ -1,5 +1,5 @@
 const nodemailer = require('nodemailer');
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '../../backend/.env') });
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',

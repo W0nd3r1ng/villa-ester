@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const Cottage = require('../../models/cottage');
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '..', '..', '.env') });
 
 // MongoDB connection string - use environment variable
 const MONGODB_URI = process.env.MONGODB_URI;
