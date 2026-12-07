@@ -6,7 +6,7 @@ const path = require('path');
 
 // Gallery images endpoint
 router.get('/gallery-images', (req, res) => {
-  const imagesDir = path.join(__dirname, '../../images');
+  const imagesDir = path.join(__dirname, '../../frontend/images');
   fs.readdir(imagesDir, (err, files) => {
     if (err) {
       return res.status(500).json({ success: false, error: 'Failed to read images directory.' });

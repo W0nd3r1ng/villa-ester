@@ -2,7 +2,7 @@ body {
     min-height: 100vh;
     margin: 0;
     font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
-    background: url('images/logo.jpg') center center/cover no-repeat fixed;
+    background: url('../images/logo.jpg') center center/cover no-repeat fixed;
     display: flex;
     align-items: center;
     justify-content: center;

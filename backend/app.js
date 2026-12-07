@@ -571,22 +571,17 @@ app.post('/reset-password', (req, res) => {
   `);
 });
 
-// Serve /uploads from either project root or backend/uploads
-const uploadsPathRoot = path.join(__dirname, '../uploads');
-const uploadsPathLocal = path.join(__dirname, 'uploads');
-if (fs.existsSync(uploadsPathRoot)) {
-  app.use('/uploads', express.static(uploadsPathRoot));
-  console.log('Serving /uploads from', uploadsPathRoot);
-} else if (fs.existsSync(uploadsPathLocal)) {
-  app.use('/uploads', express.static(uploadsPathLocal));
-  console.log('Serving /uploads from', uploadsPathLocal);
+// Serve runtime uploads and frontend assets
+const uploadsPath = path.join(__dirname, 'uploads');
+if (fs.existsSync(uploadsPath)) {
+  app.use('/uploads', express.static(uploadsPath));
+  console.log('Serving /uploads from', uploadsPath);
 } else {
   console.warn('WARNING: uploads directory not found!');
 }
 
-// Serve images and favicon statically
-app.use('/images', express.static(path.join(__dirname, '../images')));
-app.use(express.static(path.join(__dirname, '../'))); // for favicon.ico in root
+app.use('/images', express.static(path.join(__dirname, '../frontend/images')));
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 // Socket.IO connection handling
 io.on('connection', (socket) => {
